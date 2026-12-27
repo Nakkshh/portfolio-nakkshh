@@ -1,0 +1,210 @@
+/* Shared UI Primitives across Sections (Glass Panels, Pill Buttons, Arrow Circles) */
+
+.mainStack {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  padding-top: 1.25rem;
+  padding-bottom: 1.75rem;
+}
+
+.sectionAnchor {
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+.panel {
+  position: relative;
+  padding: var(--panel-pad);
+  border-radius: var(--radius-panel);
+  background: var(--color-panel);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--glass-highlight), var(--shadow-soft);
+}
+
+.panel::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: 18%;
+  width: 5px;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  box-shadow: 0 0 10px 2px var(--color-accent-glow);
+  pointer-events: none;
+}
+
+.panelBody {
+  container-type: inline-size;
+}
+
+.sectionFooter {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+/* Pill Buttons */
+.btnPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.125rem;
+  padding: 0.375rem 1.35rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-heading);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--glass-highlight), var(--shadow-soft);
+  transition: transform var(--transition), background var(--transition), box-shadow var(--transition);
+}
+
+.btnPill:hover {
+  transform: translateY(-2px);
+  background: var(--color-surface-strong);
+  box-shadow: var(--glass-highlight), var(--shadow-raised);
+}
+
+.btnPillPrimary {
+  padding-left: 0.375rem;
+  background: var(--color-surface-strong);
+}
+
+.btnPillOrb {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: var(--radius-pill);
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-secondary));
+  color: #ffffff;
+  box-shadow: 0 4px 14px var(--color-accent-glow);
+  transition: transform var(--transition);
+}
+
+.btnPill:hover .btnPillOrb {
+  transform: translateX(2px);
+}
+
+/* Social Icon Circle */
+.iconCircle {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-pill);
+  display: grid;
+  place-items: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--glass-highlight), var(--shadow-soft);
+  color: var(--color-heading);
+  transition: transform var(--transition), background var(--transition), color var(--transition);
+}
+
+.iconCircle:hover {
+  transform: translateY(-2px);
+  background: var(--color-surface-strong);
+  color: var(--color-accent);
+}
+
+/* Action Pill & Arrow Circle */
+.actionPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.35rem 0.4rem 0.35rem 1.1rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--glass-highlight), var(--shadow-soft);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-heading);
+  transition: transform var(--transition), background var(--transition);
+  white-space: nowrap;
+}
+
+.actionPill:hover {
+  transform: translateY(-2px);
+  background: var(--color-surface-strong);
+}
+
+.arrowCircle {
+  width: 2.125rem;
+  height: 2.125rem;
+  border-radius: var(--radius-pill);
+  display: grid;
+  place-items: center;
+  background: var(--color-surface-strong);
+  border: 1px solid var(--color-line);
+  color: var(--color-accent);
+  flex-shrink: 0;
+  transition: background var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.arrowCircle svg {
+  transition: transform var(--transition);
+}
+
+.actionPill:hover .arrowCircle {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #ffffff;
+}
+
+.actionPill:hover .arrowCircle svg {
+  transform: translateX(2px);
+}
+
+.cardActionRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.cardCtaText {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+/* Pointer-tracking warm spotlight overlay for interactive cards */
+.spotlightCard {
+  position: relative;
+}
+
+.spotlightCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    220px circle at var(--mx, 50%) var(--my, 50%),
+    var(--color-accent-soft),
+    transparent 70%
+  );
+  transition: opacity var(--transition);
+}
+
+.spotlightCard:hover::before {
+  opacity: 1;
+}
+
+.cardButtonReset {
+  width: 100%;
+  text-align: left;
+  position: relative;
+  z-index: 2;
+}

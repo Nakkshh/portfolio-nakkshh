@@ -1,0 +1,230 @@
+/* ==========================================================================
+   Global Design Tokens, Neutral Glass Surfaces & Smooth Spectrum Accents
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  --font-sans: var(--font-inter), ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+  /* Neutral Glass Surfaces */
+  --color-bg: #e2e6e9;
+  --color-bg-deep: #d3d9dd;
+  --color-panel: rgba(255, 255, 255, 0.34);
+  --color-surface: rgba(255, 255, 255, 0.62);
+  --color-surface-strong: rgba(255, 255, 255, 0.92);
+  --color-surface-muted: rgba(20, 32, 40, 0.055);
+  --color-glass: rgba(238, 241, 243, 0.84);
+
+  /* Borders & Hairlines */
+  --color-border: rgba(255, 255, 255, 0.82);
+  --color-border-strong: rgba(20, 32, 40, 0.14);
+  --color-line: rgba(20, 32, 40, 0.09);
+
+  /* Ink / Text */
+  --color-heading: #13171b;
+  --color-text: #596168;
+  --color-text-muted: #7f878e;
+
+  /* Dynamic Continuous Spectrum Accents (updated smoothly in JS) */
+  --color-accent: hsl(24, 88%, 48%);
+  --color-accent-secondary: hsl(42, 92%, 58%);
+  --color-accent-ink: #ffffff;
+  --color-accent-glow: hsla(24, 90%, 52%, 0.38);
+  --color-accent-soft: hsla(24, 88%, 50%, 0.12);
+  --color-success: #22c98a;
+  --color-danger: #dc2626;
+
+  /* Glass & Elevation */
+  --blur: blur(20px) saturate(160%);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  --shadow-soft: 0 10px 30px -12px rgba(15, 23, 32, 0.10), 0 2px 6px rgba(15, 23, 32, 0.04);
+  --shadow-raised: 0 18px 40px -16px rgba(15, 23, 32, 0.16), 0 4px 12px rgba(15, 23, 32, 0.06);
+
+  /* Fluid Type Scale */
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --text-2xl: clamp(1.625rem, 1.35rem + 1.2vw, 2.25rem);
+  --text-hero: clamp(2.5rem, 1.6rem + 3vw, 3.75rem);
+
+  /* Layout & Spacing */
+  --container-max: 72rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --section-gap: clamp(1.75rem, 4vw, 2.75rem);
+  --panel-pad: clamp(1.15rem, 3vw, 2.25rem);
+  --header-height: 4.75rem;
+
+  /* Radii */
+  --radius-sm: 0.625rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.25rem;
+  --radius-panel: 1.75rem;
+  --radius-hero: 2rem;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --transition: 0.2s ease;
+  --transition-slow: 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #14171a;
+  --color-bg-deep: #0c0f12;
+  --color-panel: rgba(28, 32, 36, 0.58);
+  --color-surface: rgba(42, 47, 53, 0.58);
+  --color-surface-strong: rgba(58, 64, 72, 0.90);
+  --color-surface-muted: rgba(255, 255, 255, 0.06);
+  --color-glass: rgba(26, 30, 35, 0.84);
+
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.16);
+  --color-line: rgba(255, 255, 255, 0.08);
+
+  --color-heading: #eef1f3;
+  --color-text: #a2a9af;
+  --color-text-muted: #767f86;
+
+  --color-accent: hsl(24, 92%, 60%);
+  --color-accent-secondary: hsl(42, 95%, 70%);
+  --color-accent-ink: #13171b;
+  --color-accent-glow: hsla(24, 92%, 58%, 0.38);
+  --color-accent-soft: hsla(24, 92%, 58%, 0.15);
+  --color-danger: #f87171;
+
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-soft: 0 12px 32px -12px rgba(0, 0, 0, 0.48), 0 2px 6px rgba(0, 0, 0, 0.28);
+  --shadow-raised: 0 20px 44px -16px rgba(0, 0, 0, 0.65), 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-gutter: stable;
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--color-text);
+  background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-deep) 100%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-accent-soft);
+  color: var(--color-heading);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(28rem 28rem at 0% 22%, var(--color-accent-glow), transparent 70%),
+    radial-gradient(24rem 24rem at 100% 64%, var(--color-accent-glow), transparent 70%),
+    radial-gradient(30rem 22rem at 30% 100%, var(--color-accent-glow), transparent 75%);
+  opacity: 0.44;
+  filter: blur(44px);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--color-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-line) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+  mask-image: radial-gradient(80% 70% at 50% 30%, rgba(0, 0, 0, 0.55), transparent 75%);
+  -webkit-mask-image: radial-gradient(80% 70% at 50% 30%, rgba(0, 0, 0, 0.55), transparent 75%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+img,
+svg {
+  display: block;
+}
+
+h1, h2, h3, h4, p, ul, ol {
+  margin: 0;
+}
+
+ul, ol {
+  list-style: none;
+  padding: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container-max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.dotAccent {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  box-shadow: 0 0 10px var(--color-accent-glow);
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
